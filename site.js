@@ -100,7 +100,53 @@
     const box = modal.getBoundingClientRect();
     if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) modal.close();
   });
-  modal.onclose = () => content.replaceChildren();
+  modal.onclose = () => {
+    modal.onkeydown = null;
+    content.replaceChildren();
+  };
+  $$('.paper-graphic').forEach(link => link.onclick = event => {
+    if (!modal.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const gallery = $$('.paper:not([hidden]) .paper-graphic');
+    let position = gallery.indexOf(link);
+    const view = document.createElement('div');
+    view.className = 'graphic-view';
+    view.innerHTML = `<div class="graphic-top"><strong></strong><div>
+      <button aria-label="Previous image">←</button><span></span><button aria-label="Next image">→</button>
+      </div></div><div aria-live="polite">
+      <a class="full-image" target="_blank" rel="noopener" title="Open full-size image"><img alt=""></a>
+      <h2 id="dialog-title"></h2><p></p></div>`;
+    const [previous,next] = $$('button',view);
+    $('.graphic-top div',view).hidden = gallery.length < 2;
+    function change(step) {
+      position = (position + step + gallery.length) % gallery.length;
+      const current = gallery[position], paper = current.closest('.paper');
+      const {kind,credit,license} = current.dataset;
+      $('strong',view).textContent = kind;
+      $('span',view).textContent = (position+1) + ' / ' + gallery.length;
+      const original = $('img',current);
+      $('.full-image',view).href = $('img',view).src = original.src;
+      $('img',view).alt = original.alt;
+      $('h2',view).replaceChildren(...Array.from($('h3',paper).childNodes, n=>n.cloneNode(true)));
+      const info = $('p',view);
+      info.textContent = credit || $('.journal',paper).innerText;
+      if (license === 'CC BY 4.0') {
+        const a = document.createElement('a');
+        a.href = 'https://creativecommons.org/licenses/by/4.0/';
+        a.target = '_blank';a.rel = 'noopener';a.textContent = license;
+        info.append(' · ',a);
+      }
+      modal.scrollTop = 0;
+    }
+    previous.onclick = () => change(-1);
+    next.onclick = () => change(1);
+    modal.onkeydown = ev => {
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        ev.preventDefault(); change(ev.key === 'ArrowLeft' ? -1 : 1);
+      }
+    };
+    content.replaceChildren(view);change(0);modal.showModal();
+  });
   $$('[data-topic]').forEach(link => link.onclick = e => {
     if (!modal.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();

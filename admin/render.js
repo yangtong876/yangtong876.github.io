@@ -28,6 +28,7 @@
         if(v.image)check(photo.test(v.image),loc+'图片路径无效。');
         if(k==='topics')check(/^[a-z0-9-]+$/.test(v.key)&&photo.test(v.image),loc+'配图无效。');
         if(k==='papers'){
+          if(v.image)check(['abstract','figure','diagram'].includes(v.imageKind),loc+'需要选择配图类型。');
           check(/^(19|20|21)\d\d$/.test(v.year),loc+'需要四位年份。');
           check(!v.doi||/^10\.\d{4,9}\/[^\s<>"]+$/i.test(v.doi),loc+'的 DOI 格式有误。');
           check(Number.isSafeInteger(v.id)&&v.id>0&&v.topics.every(t=>d.topics.some(a=>a.key===t)),loc+'的研究方向错误。');
@@ -56,12 +57,17 @@
   }
   function paper(p,person){
     const {authors,citation,bib,doi,issue}=references(p);
+    const kind={abstract:'Graphical abstract',figure:'Article figure',diagram:'Website illustration'}[p.imageKind];
+    const graphic=p.image?`<a class="paper-graphic" href="${e(p.image)}" target="_blank" rel="noopener" aria-label="Enlarge ${e(kind.toLowerCase())} for ${e(p.title)}" data-kind="${kind}" data-credit="${e(p.imageCredit)}" data-license="${e(p.imageLicense)}">
+          <img src="${e(p.image)}" loading="lazy" decoding="async" alt="${e(p.imageAlt||kind+' for '+p.title)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg>
+        </a>`:'';
     const auth=authors.map(a=>a===person?'<strong>'+e(a)+'</strong>':e(a)).join(', ')+(p.corresponding?' <span class="role">Corresponding author</span>':'');
     return `<article id="paper-${e(p.id)}" class="paper" data-topics="${e(p.topics.join(' '))}" data-year="${e(p.year)}"${p.selected?' data-selected':''}>
-        <span class="year">${e(p.year)}</span><div class="paper-body">
+        ${graphic}<div class="paper-body">
+          <p class="journal"><span class="year">${e(p.year)}</span><i>${e(p.journal)}</i> ${e([issue,p.pages].filter(Boolean).join(', '))}</p>
           <h3>${link(doi,e(p.title)+(doi?' '+I.external:''))}</h3>
           <p class="authors">${auth}</p>
-          <p class="journal"><i>${e(p.journal)}</i> ${e([issue,p.pages].filter(Boolean).join(', '))}</p>
         </div>
         <button class="cite enhanced" aria-haspopup="dialog" aria-label="Cite ${e(p.title)}">${I.cite}Cite</button>
         <template class="formats"><pre>${e(citation)}</pre><pre>${e(bib)}</pre></template>
@@ -101,7 +107,7 @@
   <meta property="og:image" content="${url}${e(p.portrait)}">
   <meta property="og:image:alt" content="Portrait of ${e(p.name)}">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=graphics1">${d.revision?'\n  <meta name="site-revision" content="'+e(d.revision)+'">':''}
   <script type="application/ld+json">${JSON.stringify(meta,null,2).replaceAll('<','\\u003c')}</script>
   `;
     const event=v=>`<article class="event"><span class="date">${e(v.date)}</span><div><h3>${link(v.link,e(v.title)+(v.link?' '+I.external:''))}</h3>${v.info?'<p class="event-meta">'+br(v.info)+'</p>':''}${v.image?'<img class="news-photo" src="'+e(v.image)+'" alt="">':''}</div></article>`;
@@ -127,7 +133,7 @@
       contact:`<a class="address" href="mailto:${e(p.email)}">${e(p.email)} ${I.external}</a>`,
       department:[p.department,p.school,p.location].filter(Boolean).map(e).join('<br>'),social,copyright:'© '+e(d.copyright||'2026')+' '+e(p.name)
     };
-    return shell.replace(/\{\{([a-z]+)\}\}/g,(_,k)=>content[k]).replace(/[ \t]+$/gm,'');
+    return shell.replace('src="site.js"','src="site.js?v=graphics1"').replace(/\{\{([a-z]+)\}\}/g,(_,k)=>content[k]).replace(/[ \t]+$/gm,'');
   }
   globalThis.SiteBuilder={url,build,validate,escape:e,lists,required,safeLink,references};
 })();

@@ -103,7 +103,27 @@ h2{font-size:clamp(36px,3.05vw,46px);margin-bottom:30px}
 .authors,.journal,.event-meta{font-size:15px;color:var(--muted);margin-top:8px}
 .authors strong{color:var(--ink);font-weight:650}
 .authors .role{display:inline-block;font-size:13px;margin-left:5px;padding-left:10px;line-height:1.15;border-left:1px solid #b9ccdf;color:var(--link);font-weight:550}
-.journal{margin-top:5px}
+.paper{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:clamp(16px,2.2vw,34px)}
+.paper:has(.paper-graphic){grid-template-columns:clamp(190px,19vw,250px) minmax(0,1fr) auto}
+.paper-graphic{position:relative;display:block;aspect-ratio:1.78;width:100%;align-self:center;background:white;border:1px solid var(--edge);border-radius:12px;padding:8px;cursor:zoom-in;overflow:hidden}
+.paper-graphic img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;padding:8px}
+.paper-graphic svg{position:absolute;bottom:5px;right:5px;width:26px;height:26px;border-radius:50%;padding:4px;color:var(--link);background:#fffffff5;box-shadow:0 1px 6px #103c6826}
+.paper-graphic:hover{border-color:#8cbce9;box-shadow:0 5px 17px #103c6818;transform:translateY(-2px)}
+.paper .cite{margin-top:-5px}
+.journal{margin:0 0 6px}
+.journal .year{padding-right:11px;margin-right:11px;border-right:1px solid #bdd0e0}
+dialog:has(.graphic-view){width:min(960px,94vw)}
+.graphic-view{padding:16px clamp(18px,3vw,34px) 24px}
+.graphic-top,.graphic-top div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.graphic-top{margin-right:50px;color:var(--link);min-height:38px;font-size:15px}
+.graphic-top span{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.graphic-top button{border:1px solid var(--edge);border-radius:50%;width:35px;height:35px;font-size:20px}
+.graphic-top button:hover{background:var(--tint)}
+.full-image{display:grid;place-items:center;margin:16px 0 20px;cursor:zoom-in;min-height:150px}
+.full-image img{width:auto;max-width:100%;max-height:53dvh;object-fit:contain}
+.graphic-view h2{font:600 19px/1.4 var(--sans);letter-spacing:-.015em}
+.graphic-view p{color:var(--muted);font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.graphic-view p a,.graphic-view .icon{color:var(--link)}
 .cite,.recording{color:var(--link);padding:8px 12px;border-radius:6px;font-size:15px}
 .cite:hover,.recording:hover{background:#e4eef9}
 .all-actions:not(:has([hidden])){margin-top:20px;text-align:center}
@@ -220,6 +240,14 @@ dialog[open]{animation:arrive .25s ease-out}
   .toolbar .select:first-of-type{flex:1.75}
   #topic,.select select{width:100%}
   .paper,.event{grid-template-columns:1fr auto;gap:8px;padding:18px 0 22px}
+  .paper:has(.paper-graphic){grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .paper .paper-body{grid-row:1}
+  .paper-graphic{width:min(100%,260px);grid-column:1}
+  .paper .cite{grid-row:2;align-self:center;margin:0}
+  .graphic-top,.graphic-top div{gap:6px}
+  .graphic-top{font-size:13px;margin-right:43px}
+  .graphic-top span{font-size:12px}
+  .graphic-view h2{font-size:17px}
   .paper h3,.event h3{font-size:18px}
   .paper-body,.event>div{grid-column:1/-1}
   .cite,.recording{grid-row:1;grid-column:2;justify-self:end;padding:7px 2px}

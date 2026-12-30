@@ -42,6 +42,9 @@
   const endpoint=(name,body={})=>fetch('/api/'+name,{method:'POST',headers:{'Content-Type':'application/json','X-Site-Session':gate},body:JSON.stringify(body),credentials:'omit'}).then(async r=>{const payload=await r.json();if(!r.ok)throw Error(payload.message||'请从电脑上的启动程序重新打开后台。');return payload;});
   let active='home',data,base,media={},sha='',connection=null,stale=false,db,lock=false,draftRev='',aligned=true,staged={},writing=Promise.resolve(),saved=true,updateMessage='',toastTime,conflicting=null;
   const snapshot=()=>({data,media,base:JSON.stringify(base),draftRev:sha,time:Date.now()});
+  const awaiting={};
+  const imageKinds={abstract:'图形摘要',figure:'论文插图',diagram:'网站示意图'};
+  const imagePath=label=>'assets/'+label+'-'+crypto.randomUUID()+'.webp';
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const dirty=()=>data&&!same(data,base)||Object.keys(media).length>0;
   const title=v=>v.title||v.name||v.place;
@@ -84,7 +87,7 @@
     const list=Object.keys(data).filter(k=>labels[k]&&!same(data[k],base[k])).map(k=>labels[k]);
     if(media[data.cv])list.push('公开版 CV');
     if(media[data.profile.portrait])list.push('头像');
-    for(const k of ['topics','news'])if(data[k].some(row=>media[row.image])&&!list.includes(labels[k]))list.push(labels[k]);
+    for(const k of ['topics','news','papers'])if(data[k].some(row=>media[row.image])&&!list.includes(labels[k]))list.push(labels[k]);
     return list;
   }
   function status(){
@@ -98,14 +101,14 @@
     $('#account').innerHTML=`<img src="${pic(data.profile.portrait)}" alt=""><span>${connection?'yangtong876':'连接 GitHub'}<small>${connection?'已连接 · 管理员':'授权后可发布'}</small></span>${icon('right')}`;
   }
   function cleanMedia(){
-    const allowed=[data.cv,data.profile.portrait,...data.topics.map(t=>t.image),...data.news.map(t=>t.image)];
+    const allowed=[data.cv,data.profile.portrait,...[...data.topics,...data.papers,...data.news].map(t=>t.image)];
     for(const k of Object.keys(media))if(!allowed.includes(k))delete media[k];
   }
   function changed(msg){
     cleanMedia();save();paint();if(msg)toast(msg);
   }
   const asset=v=>local?url+v:'../'+v;
-  const pic=v=>media[v]||asset(v);
+  const pic=v=>media[v]||awaiting[v]||asset(v);
   const headline=(text,tools='')=>`<div class="headline"><h1>${h(text)}</h1><div>${tools}</div></div>`;
   function paint(){
     $('#menu').innerHTML=groups.map(([name,keys])=>`${name?'<div class="group">'+name+'</div>':''}${keys.map(k=>button('nav',labels[k]+(k==='papers'?'<small>'+data.papers.length+'</small>':''),k,'nav-item'+(k===active?' current':''),`data-key="${k}" ${active===k?'aria-current="page"':''}`)).join('')}`).join('');
@@ -118,7 +121,7 @@
     else if(active==='history')main.innerHTML=historyView();
     else{
       main.innerHTML=headline(labels[active],button('new','新增'+nouns[active],'plus','btn primary'))+
-        `<section class="panel"><div class="rowbar"><label class="searchbox">${icon('search')}<input id="filter" type="search" placeholder="搜索${labels[active]}" aria-label="搜索${labels[active]}"></label>${active==='papers'?'<select id="which" aria-label="筛选论文"><option value="all">全部论文</option><option value="top">首页精选</option>'+data.topics.map(t=>'<option value="'+h(t.key)+'">'+h(t.label)+'</option>').join('')+'</select>':''}<span id="total"></span></div><div id="rows"></div></section>`;
+        `<section class="panel"><div class="rowbar"><label class="searchbox">${icon('search')}<input id="filter" type="search" placeholder="搜索${labels[active]}" aria-label="搜索${labels[active]}"></label>${active==='papers'?'<select id="which" aria-label="筛选论文"><option value="all">全部论文</option><option value="top">首页精选</option><option value="no-image">未配图</option>'+data.topics.map(t=>'<option value="'+h(t.key)+'">'+h(t.label)+'</option>').join('')+'</select>':''}<span id="total"></span></div><div id="rows"></div></section>`;
       $('#filter').oninput=rows;if($('#which'))$('#which').onchange=rows;
       rows();
     }
@@ -131,7 +134,7 @@
     `<section class="introcard"><img src="${pic(p.portrait)}" alt=""><div><h2>${h([p.name,p.degree].filter(Boolean).join(', '))}</h2><strong>${h(p.position)}</strong><p>${h(p.school)}</p></div>${button('profile','编辑资料','edit')}</section>
     <div class="shorts">${shortcuts.map(([key,label,desc,ic])=>`<button data-act="quick" data-key="${key}"><em>${icon(ic)}</em><span>${label}<small>${desc}</small></span>${icon('right')}</button>`).join('')}</div>
     <div class="split"><section class="panel"><div class="panelhead"><h2>精选论文 <small>${featured.length}</small></h2>${button('nav','查看全部 '+data.papers.length,'','link','data-key="papers"')}</div>
-    ${featured.length?featured.slice(0,5).map(v=>`<button class="featured" data-act="item" data-key="papers" data-idx="${data.papers.indexOf(v)}">${icon('star')}<span>${h(v.title)}<small>${h(v.journal)} · ${h(v.year)}</small></span>${icon('edit')}</button>`).join(''):'<p class="empty">在论文管理中点亮星标，选择首页精选。</p>'}</section>
+    ${featured.length?featured.slice(0,5).map(v=>`<button class="featured" data-act="item" data-key="papers" data-idx="${data.papers.indexOf(v)}">${v.image?'<img src="'+pic(v.image)+'" alt="">':icon('star')}<span>${h(v.title)}<small>${h(v.journal)} · ${h(v.year)}</small></span>${icon('edit')}</button>`).join(''):'<p class="empty">在论文管理中点亮星标，选择首页精选。</p>'}</section>
     <section class="panel"><div class="panelhead"><h2>研究方向</h2>${button('nav','管理','','link','data-key="topics"')}</div>
     ${data.topics.map((v,i)=>`<button class="research" data-act="item" data-key="topics" data-idx="${i}"><img src="${pic(v.image)}" alt=""><span>${h(v.name)}<small>${data.papers.filter(x=>x.topics.includes(v.key)).length} 篇相关论文</small></span></button>`).join('')}</section></div>`;
   }
@@ -140,11 +143,12 @@
     const k=active,arr=data[k];
     let count=0;
     $('#rows').innerHTML=arr.map((v,i)=>{
-      if(!JSON.stringify(Object.values(v)).toLowerCase().includes(q)||(sel==='top'&&!v.selected)||(sel!=='all'&&sel!=='top'&&!v.topics.includes(sel)))return '';
+      if(!JSON.stringify(Object.values(v)).toLowerCase().includes(q)||(sel==='top'&&!v.selected)||(sel==='no-image'&&v.image)||(!['all','top','no-image'].includes(sel)&&!v.topics.includes(sel)))return '';
       count++;
-      const info=k==='papers'?[v.year,v.journal]:k==='topics'?[v.brief]:[v.date,v.role||v.place||v.info];
+      const info=k==='papers'?[v.year,v.journal,v.image?imageKinds[v.imageKind]:'未配图']:k==='topics'?[v.brief]:[v.date,v.role||v.place||v.info];
       const attr=`data-key="${k}" data-idx="${i}"`;
-      return `<article class="row" ${attr}>${v.image?'<img src="'+pic(v.image)+'" alt="">':''}${k==='papers'?button('star','','star',v.selected?'tool pinned':'tool',`aria-label="首页精选" aria-pressed="${v.selected}" title="设为或取消首页精选"`):''}
+      const thumb=k==='papers'?button('graphic',v.image?'<img loading="lazy" src="'+pic(v.image)+'" alt="">':icon('upload'),null,'thumb','aria-label="编辑论文配图" title="编辑论文配图"'):v.image?'<img src="'+pic(v.image)+'" alt="">':'';
+      return `<article class="row" ${attr}>${thumb}${k==='papers'?button('star','','star',v.selected?'tool pinned':'tool',`aria-label="首页精选" aria-pressed="${v.selected}" title="设为或取消首页精选"`):''}
         <button data-act="item" class="row-title"><b>${h(title(v))}</b><small>${h(info.filter(Boolean).join(' · '))}</small></button>
         <div class="tools">${small('up','上移','up',i===0?'disabled':'')}${small('down','下移','down',i===arr.length-1?'disabled':'')}${small('item','编辑','edit')}${small('remove','删除','trash')}</div></article>`;
     }).join('')||`<div class="empty">${q||sel!=='all'?'没有匹配的记录。':'还没有'+nouns[k]+'，点击上方按钮添加。'}</div>`;
@@ -209,17 +213,37 @@
     }).join('');
     if(k==='papers')formHtml+=`<div class="field wide"><span>关联研究方向</span><div class="choices">${data.topics.map(t=>`<label><input type="checkbox" name="topics" value="${h(t.key)}" ${record.topics?.includes(t.key)?'checked':''}>${h(t.label)}</label>`).join('')}</div></div>
       <div class="choices wide"><label><input type="checkbox" name="selected" ${record.selected?'checked':''}>首页精选</label><label><input type="checkbox" name="corresponding" ${record.corresponding?'checked':''}>通讯作者</label></div>`;
+    if(k==='papers')formHtml+=`<section class="wide artwork" id="artwork">
+      <h3>论文配图 · Graphical abstract</h3>
+      <small>支持 JPG、PNG、WebP，单张最多 15 MB。保留整张图片的比例。请上传可公开使用的图片。</small>
+      <div class="inline-file"><img id="form-image" ${record.image?'src="'+pic(record.image)+'"':'hidden'} alt="论文配图预览">
+        ${button('image',record.image?'更换配图':'上传配图','upload')}${button('noimage','移除图片','','link',record.image?'':'hidden')}</div>
+      <div id="image-details" ${record.image?'':'hidden'}>
+        <div class="field"><label for="image-kind">图片类型</label><select id="image-kind" name="imageKind">${Object.entries(imageKinds).map(([key,name])=>`<option value="${key}" ${record.imageKind===key?'selected':''}>${name}</option>`).join('')}</select></div>
+        <div class="field"><label for="image-license">开放许可</label><select id="image-license" name="imageLicense"><option value="">不附许可链接</option><option ${record.imageLicense==='CC BY 4.0'?'selected':''}>CC BY 4.0</option></select></div>
+        <div class="field wide"><label for="credit">图片来源或署名（英文）</label><input id="credit" name="imageCredit" maxlength="500" placeholder="默认显示期刊和年份" value="${h(record.imageCredit)}"></div>
+        <div class="field wide"><label for="alt">图片描述（供屏幕阅读器使用，英文）</label><textarea id="alt" name="imageAlt" rows="2" maxlength="750">${h(record.imageAlt)}</textarea></div>
+      </div></section>`;
     if(k==='topics'||k==='news')formHtml+=`<div class="wide inline-file"><img id="form-image" ${record.image?'src="'+pic(record.image)+'"':'hidden'} alt="配图预览">${button('image','上传配图','upload')}${k==='news'?button('noimage','移除图片','','link'):''}</div>`;
     openBox(edit,(creating?'新增':'编辑')+(nouns[k]||labels[k]),`<form id="fields" autocomplete="off">${formHtml}</form>`,button('close','取消')+button('save','保存到草稿','check','btn primary'),'wide-modal');
     const form=$('#fields');
     form.onsubmit=event=>{event.preventDefault();$('[data-act=save]',edit).click();};
     const upload=$('[data-act=image]',edit);
+    function refreshArtwork(){
+      if(k!=='papers')return;
+      $('#image-details').hidden=$('[data-act=noimage]',form).hidden=!record.image;
+      upload.innerHTML=icon('upload')+(record.image?'更换配图':'上传配图');
+      form.elements.imageKind.value='abstract';
+      form.elements.imageLicense.value=form.elements.imageAlt.value=form.elements.imageCredit.value='';
+    }
     if(upload)upload.onclick=()=>selectFile('image/jpeg,image/png,image/webp',async file=>{
-      const id=record.image||'assets/'+k+'-'+crypto.randomUUID()+'.webp';
-      const src=await photo(file,k==='topics'?1500:1440,false);
+      const id=imagePath(k);
+      const src=await photo(file,k==='papers'?1800:k==='topics'?1500:1440,false);
+      if(!form.isConnected||!edit.open)return;
       record.image=id;staged={[id]:src};$('#form-image').hidden=false;$('#form-image').src=src;
+      refreshArtwork();
     });
-    if(k==='news')$('[data-act=noimage]',edit).onclick=()=>{delete record.image;staged={};$('#form-image').hidden=true;};
+    if(k==='news'||k==='papers')$('[data-act=noimage]',edit).onclick=()=>{delete record.image;staged={};$('#form-image').hidden=true;refreshArtwork();};
     $('[data-act=save]',edit).onclick=()=>{
       if(!form.reportValidity()||occupied||$('[data-act=doi]:disabled',form))return;
       try{
@@ -230,6 +254,10 @@
           record.doi=stripDoi(record.doi);
           record.corresponding=form.elements.corresponding.checked;
           record.selected=form.elements.selected.checked;
+          for(const key of ['imageKind','imageAlt','imageCredit','imageLicense']){
+            if(record.image)record[key]=form.elements[key].value.trim();
+            else delete record[key];
+          }
           if(!record.doi&&!record.link)throw Error('请填写 DOI 或文章链接。');
         }
         if(k==='topics'){
@@ -275,7 +303,7 @@
   }
   function preview(){
     const folder=local?location.origin+'/':url;
-    const html=build(data).replace(/\b(src|href)="(assets\/[a-z0-9-]+\.(?:webp|svg)|site\.js|site\.css|Tong-Yang-CV\.pdf)"/g,(match,prop,path)=>`${prop}="${media[path]||folder+path}"`);
+    const html=build(data).replace(/\b(src|href)="(assets\/[a-z0-9-]+\.(?:webp|svg)|site\.(?:js|css)(?:\?v=[a-z0-9-]+)?|Tong-Yang-CV\.pdf)"/g,(match,prop,path)=>`${prop}="${media[path]||awaiting[path]||(path.endsWith('.webp')?url:folder)+path}"`);
     const view=`<div class="dialog-top"><h2>网站预览</h2><div class="actions">${small('desktop','电脑','desktop')}${small('phone','手机','phone')}${small('close','关闭','close')}</div></div><div class="viewport"><iframe title="网站预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>`;
     screen.innerHTML=view;
     $('iframe',screen).srcdoc=html;screen.showModal();
@@ -324,29 +352,43 @@
       lock=true;status();
       notice.innerHTML='<div class="dialog-body"><h2>正在提交更改…</h2><p>请保持此页面打开。</p></div>';
       try{
-        payload.data={...data,copyright:String(new Date().getFullYear())};
+        payload.data={...data,revision:crypto.randomUUID(),copyright:String(new Date().getFullYear())};
         const result=await connection.publish(payload);
+        Object.assign(awaiting,payload.media);
         sha=result.sha;draftRev=sha;data=payload.data;base=structuredClone(data);media={};save();
         updateMessage='已提交 '+sha.slice(0,7)+'，等待 GitHub Pages 更新。';
         notice.close();paint();
-        checkOnline(sha,build(data));
+        checkOnline(sha,build(data),payload.media);
       }catch(err){
         if(err.message.includes('远端已有'))stale=true;
         openBox(notice,'尚未确认发布',`<p>${h(correctError(err))}</p><small>草稿已保留。可先检查发布历史，核对后重试。</small>`,button('close','知道了'));
       }finally{lock=false;status();}
     });
   }
-  async function checkOnline(id,expected){
+  async function checkOnline(id,expected,uploads){
+    const remaining=new Set(Object.keys(uploads));
+    const options=()=>({cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});
+    const digest=async bytes=>new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)).join(',');
     for(let i=0;i<30&&sha===id;i++){
       await new Promise(r=>setTimeout(r,6000));
       try{
-        const statusResponse=local?await endpoint('live',{sha:id}):await fetch(url+'?verify='+id,{cache:'no-store',credentials:'omit'}).then(r=>r.text());
-        if((local?statusResponse.html:statusResponse).trim()===expected.trim()){
-          updateMessage='已上线 · '+id.slice(0,7)+'，首页内容已核对。';status();return;
+        if(sha!==id)return;
+        const html=local?(await endpoint('live',{sha:id})).html:await fetch(url+'?verify='+id,options()).then(r=>r.text());
+        if(html.replace(/\r\n/g,'\n').trim()!==expected.trim())continue;
+        for(const path of remaining){
+          if(sha!==id)return;
+          const response=await fetch(url+path+'?verify='+id,options());
+          if(!response.ok)continue;
+          const bytes=Uint8Array.from(atob(uploads[path].split(',')[1]),c=>c.charCodeAt(0));
+          if(await digest(await response.arrayBuffer())===await digest(bytes))remaining.delete(path);
+        }
+        if(!remaining.size&&sha===id){
+          for(const key of Object.keys(awaiting))delete awaiting[key];
+          updateMessage='已上线 · '+id.slice(0,7)+'，已核对首页'+(Object.keys(uploads).length?'及所有新上传的文件':'')+'。';status();return;
         }
       }catch{}
     }
-    if(sha===id){updateMessage='GitHub 已收到提交，暂未确认页面更新。请稍后查看网站。';status();}
+    if(sha===id){updateMessage='GitHub 已收到提交，暂未确认'+(remaining.size?'页面及上传文件':'页面')+'全部生效。请稍后查看网站。';status();}
   }
 
   function restore(other){
@@ -370,6 +412,7 @@
     if(a==='profile')openForm('profile');
     if(a==='quick'||a==='new')k==='cv'?go('cv'):openForm(k);
     if(a==='item')openForm(k,i);
+    if(a==='graphic'){openForm(k,i);$('#artwork').scrollIntoView({block:'start'});}
     if(a==='doi')await importDoi($('#fields'),b);
     if(a==='phone'||a==='desktop')$('.viewport').classList.toggle('compact',a==='phone');
     if(a==='star'||a==='up'||a==='down'){
@@ -391,7 +434,11 @@
       if(media[data.cv])download(new Blob([Uint8Array.from(atob(media[data.cv].split(',')[1]),c=>c.charCodeAt(0))],{type:'application/pdf'}),data.cv);
       else window.open(url+data.cv,'_blank','noopener');
     }
-    if(a==='portrait')selectFile('image/jpeg,image/png,image/webp',async file=>{media[data.profile.portrait]=await photo(file,1000,true);changed('头像已加入草稿。');});
+    if(a==='portrait')selectFile('image/jpeg,image/png,image/webp',async file=>{
+      const src=await photo(file,1000,true);
+      data.profile.portrait=imagePath('portrait');media[data.profile.portrait]=src;
+      changed('新头像已加入草稿，点击「发布更改」后更新首页。');
+    });
     if(a==='reload'||a==='discard')reset();
     if(a==='export')download(new Blob([JSON.stringify(snapshot())],{type:'application/json'}),'Tong-Yang-draft.json');
     if(a==='import')selectFile('.json',async file=>{

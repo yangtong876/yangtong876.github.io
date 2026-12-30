@@ -8,7 +8,7 @@
     const html=build(d);
     const json=JSON.stringify(d,null,2)+'\n';
     if(json.length>600000)throw Error('文字内容过长，请缩短后重试。');
-    const assets=new Set([d.profile.portrait,d.cv,...d.topics.map(x=>x.image),...d.news.map(x=>x.image).filter(Boolean)]);
+    const assets=new Set([d.profile.portrait,d.cv,...[...d.topics,...d.papers,...d.news].map(x=>x.image).filter(Boolean)]);
     const batch=[{path:'index.html',content:html},{path:'admin/content.json',content:json}];
     let size=0;
     for(const [path,data] of Object.entries(media)){
