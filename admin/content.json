@@ -48,6 +48,28 @@
   ],
   "papers": [
     {
+      "image": "assets/papers-149dfe55-5df1-4da1-b40e-259ed4272ec9.webp",
+      "doi": "10.1016/j.ecoenv.2026.121074",
+      "title": "Aged microplastics in the environment: Physicochemical transformations linking ecotoxicity to targeted remediation",
+      "authors": "Yanqi Shi, Houru Cheng, Bo Fan, Hongcen Zheng, Yueqing Zhang, Xingqi Chen, Deyang Kong, Tong Yang, Shixiang Gao",
+      "journal": "Ecotoxicology and Environmental Safety",
+      "year": "2026",
+      "volume": "328",
+      "issue": "",
+      "pages": "121074",
+      "link": "",
+      "id": 17,
+      "topics": [
+        "river"
+      ],
+      "corresponding": true,
+      "selected": false,
+      "imageKind": "abstract",
+      "imageAlt": "",
+      "imageCredit": "",
+      "imageLicense": ""
+    },
+    {
       "id": 1,
       "doi": "10.1038/s41565-026-02168-3",
       "title": "Diverse origins and chemical complexity of nanoplastics",
@@ -315,7 +337,7 @@
       "pages": "15873–15881",
       "authors": "Tong Yang, Jialuo Luo, Bernd Nowack",
       "year": "2021",
-      "selected": false,
+      "selected": true,
       "corresponding": false,
       "topics": [
         "particles"
@@ -659,5 +681,6 @@
     }
   ],
   "cv": "Tong-Yang-CV.pdf",
-  "copyright": "2026"
+  "copyright": "2026",
+  "revision": "7f9c733a-5539-487a-b2f2-f3048baa0b68"
 }
