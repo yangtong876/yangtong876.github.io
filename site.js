@@ -4,7 +4,7 @@
   const $$ = (s, scope = document) => [...scope.querySelectorAll(s)];
   const nav = $('#nav'), menu = $('.menu'), modal = $('#modal'), content = $('#modal-content');
   const legacy = {
-    'about-me': 'about', '-news': 'talks', '-publications': 'publications',
+    'about-me': 'about', '-news': $('#news') ? 'news' : 'talks', '-publications': 'publications',
     '-honors-and-awards': 'background', '-educations': 'background',
     '-invited-talks-and-lectures': 'talks', '-conference-presentations': 'talks'
   };
@@ -46,7 +46,8 @@
   const papers = $$('.paper'), modes = $$('[data-mode]');
   const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‐‑–—-]/g,' ');
   const index = papers.map(p => fold(p.textContent + ' ' + $('template', p).content.firstChild.textContent));
-  let selected = true;
+  let selected = papers.some(p=>p.hasAttribute('data-selected'));
+  if (!selected) modes[0].hidden = true;
   function render() {
     const words = fold(search.value).trim().split(/\s+/);
     let count = 0;

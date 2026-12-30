@@ -110,6 +110,10 @@ h2{font-size:clamp(36px,3.05vw,46px);margin-bottom:30px}
 .event{grid-template-columns:108px 1fr auto;padding:24px 0}
 .event-meta{margin:0 0 5px}
 .event-meta span{padding:0 3px}
+.news-photo{max-width:560px;border-radius:10px;margin-top:18px}
+#news{padding-top:18px}
+.topics:has(>.topic:only-child){grid-template-columns:1fr}
+@media(min-width:731px){.topics:has(>.topic:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
 .event h3{font-size:18px;font-weight:570;letter-spacing:-.012em}
 details{border-top:1px solid var(--edge)}
 details:last-child{border-bottom:1px solid var(--edge)}

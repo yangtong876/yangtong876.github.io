@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://yangtong876.github.io data: blob:; font-src 'self'; connect-src 'self' https://api.github.com https://api.crossref.org https://yangtong876.github.io; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>网站管理 · Tong Yang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="./editor.css">
+  <script src="./layout.js" defer></script>
+  <script src="./render.js" defer></script>
+  <script src="./repository.js" defer></script>
+  <script src="./editor.js" defer></script>
+</head>
+<body>
+  <div id="veil" hidden></div>
+  <aside>
+    <div class="brand"><img src="../assets/mark.svg" alt="">学术主页</div>
+    <nav id="menu" aria-label="后台导航"></nav>
+    <div class="side-bottom">
+      <a href="https://yangtong876.github.io/" target="_blank" rel="noopener" id="public">访问网站</a>
+      <button id="account" type="button"></button>
+    </div>
+  </aside>
+  <main>
+    <header><button id="toggle" aria-label="切换菜单"></button><div class="crumb"><span>网站管理</span><i> / </i><b id="where">概览</b></div>
+      <span id="save-state" role="status"></span>
+      <button class="btn" id="preview">预览</button>
+      <button class="btn primary" id="publish">发布更改</button>
+    </header>
+    <div id="wrap">
+      <section id="banner" hidden></section>
+      <div id="page"><p>正在载入网站内容…</p></div>
+    </div>
+  </main>
+  <dialog id="edit"></dialog>
+  <dialog id="notice"></dialog>
+  <dialog id="screen"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请使用支持 JavaScript 的浏览器。</noscript>
+</body>
+</html>

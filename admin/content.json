@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "profile": {
+    "name": "Tong Yang",
+    "degree": "Ph.D.",
+    "position": "Postdoctoral Researcher",
+    "school": "Harvard T.H. Chan School of Public Health",
+    "department": "Department of Environmental Health",
+    "location": "Boston, Massachusetts",
+    "bio": "I study how textiles and packaging release microplastics and nanoplastics, and assess the risks that these particles and PFAS pose to people and ecosystems.",
+    "email": "tongyang@hsph.harvard.edu",
+    "scholar": "https://scholar.google.com/citations?user=ovMOKcIAAAAJ",
+    "orcid": "https://orcid.org/0000-0002-1029-5557",
+    "rg": "https://www.researchgate.net/profile/Tong-Yang-39",
+    "linkedin": "https://www.linkedin.com/in/tong-yang-1529a1b1/",
+    "mentoring": "I have supervised or co-supervised five graduate students on projects ranging from textile fiber release to the risks of nanoplastics, water-soluble polymers and PFAS. Their programs span ETH Zürich, Harvard University, Peking University and Ocean University of China.",
+    "portrait": "assets/tong-yang.webp",
+    "field": "Environmental Health Researcher"
+  },
+  "topics": [
+    {
+      "key": "particles",
+      "name": "Micro- & Nanoplastics",
+      "label": "Plastic particles",
+      "brief": "What kinds of particles do our clothes and packaging release into the environment?",
+      "one": "A single wash can release fibers and far smaller particles from polyester clothing. In our study of 12 textiles, we found that many of the smallest particles were oligomers, short chains of repeating molecules. That distinction matters when we measure exposure to nanoplastics.",
+      "two": "I combine washing, abrasion and weathering experiments with electron microscopy and chemical analysis. At Harvard, I’m developing ways to distinguish nanoplastics from biological material using pyrolysis–gas chromatography–mass spectrometry (Py-GC-MS).",
+      "image": "assets/particles.webp"
+    },
+    {
+      "key": "chemicals",
+      "name": "PFAS & Emerging Chemicals",
+      "label": "PFAS & chemicals",
+      "brief": "Which persistent chemicals pose the greatest hazards to freshwater species?",
+      "one": "Per- and polyfluoroalkyl substances (PFAS) are a large family of chemicals. Comparing their effects is difficult because studies test different species, doses and endpoints. In a review of 91 studies, we examined how these choices affect estimates of freshwater toxicity.",
+      "two": "I use meta-analysis and species sensitivity distributions to compare the evidence across species. I also study chemicals released from plastics and how their identities can inform the design of safer materials.",
+      "image": "assets/chemicals.webp"
+    },
+    {
+      "key": "river",
+      "name": "Environmental Risk",
+      "label": "Risk assessment",
+      "brief": "How do concentrations measured in the environment compare with levels that affect aquatic life?",
+      "one": "To assess risk, I bring together two kinds of evidence. Monitoring studies tell us what organisms encounter in the environment. Toxicity tests tell us which concentrations affect growth, survival or reproduction.",
+      "two": "I use probabilistic models to compare these ranges and identify where data gaps matter most. My work covers microplastics in freshwater, the flow of plastics through the economy and the environmental risks of water-soluble polymers.",
+      "image": "assets/river.webp"
+    }
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "doi": "10.1038/s41565-026-02168-3",
+      "title": "Diverse origins and chemical complexity of nanoplastics",
+      "journal": "Nature Nanotechnology",
+      "volume": "21",
+      "issue": "5",
+      "pages": "628–634",
+      "authors": "Tong Yang, Jinxia Liu, Jim Nicell, Antonia Praetorius, Mingliang Fang, Zhanyun Wang",
+      "year": "2026",
+      "selected": true,
+      "corresponding": true,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 2,
+      "doi": "10.1016/j.envpol.2026.128756",
+      "title": "Pharmaceuticals and personal care products (PPCPs) in a multi-source agricultural drainage discharging to the Yellow River, China: Occurrence, spatial distribution and risk prioritization",
+      "journal": "Environmental Pollution",
+      "volume": "407",
+      "issue": "",
+      "pages": "128756",
+      "authors": "Yanqi Shi, Jianzhe Ma, Mujian Xu, Minghui Hong, Fang Lu, Yueqing Zhang, Tong Yang, Deyang Kong",
+      "year": "2026",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "chemicals",
+        "river"
+      ]
+    },
+    {
+      "id": 3,
+      "doi": "10.1002/advs.202520935",
+      "title": "Oil-Coated Nanoplastics Induce Rapid Membrane Disruption and Severe Intestinal Injury",
+      "journal": "Advanced Science",
+      "volume": "13",
+      "issue": "31",
+      "pages": "e20935",
+      "authors": "Ruwen Xie, Gulimire Yilihan, Qiong Chen, Dachuan Lin, Zhen Liu, Mengyi Yuan, Yujia Wang, Haoteng Xu, Weishang Zhou, Wanxin Gong, Yueer Li, Chen Peng, Tong Yang, Peng Gao, Qing Liu, Xin-Hua Feng, Mu Xiao, Chao Jiang",
+      "year": "2026",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "river"
+      ]
+    },
+    {
+      "id": 4,
+      "doi": "10.1021/acs.estlett.5c00790",
+      "title": "Advancing Microfiber Research: A Call for Chemical Transparency and Coordination between Science and Industry",
+      "journal": "Environmental Science & Technology Letters",
+      "volume": "13",
+      "issue": "1",
+      "pages": "1–3",
+      "authors": "Lisa M. Erdle, Stephen Taylor, Lewis Shuler, Oladimeji Ayo Iwalaye, Tong Yang, Elliot Bland, Susanne M. Brander, Win Cowger, Victoria M. Fulfer, Timnit Kefela, Kelly Sheridan",
+      "year": "2026",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "chemicals"
+      ]
+    },
+    {
+      "id": 5,
+      "doi": "10.1021/acs.est.4c04818",
+      "title": "Critical Evaluation and Meta-Analysis of Ecotoxicological Data on Per- and Polyfluoroalkyl Substances (PFAS) in Freshwater Species",
+      "journal": "Environmental Science & Technology",
+      "volume": "58",
+      "issue": "40",
+      "pages": "17555–17566",
+      "authors": "Lixi Wang, Tong Yang, Xinglu Liu, Jinxia Liu, Wenxin Liu",
+      "year": "2024",
+      "selected": true,
+      "corresponding": true,
+      "topics": [
+        "chemicals",
+        "river"
+      ]
+    },
+    {
+      "id": 6,
+      "doi": "10.1038/s44221-023-00191-5",
+      "title": "Oligomers are a major fraction of the submicrometre particles released during washing of polyester textiles",
+      "journal": "Nature Water",
+      "volume": "2",
+      "issue": "2",
+      "pages": "151–160",
+      "authors": "Tong Yang, Yanghui Xu, Gang Liu, Bernd Nowack",
+      "year": "2024",
+      "selected": true,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 7,
+      "doi": "10.1016/j.impact.2024.100520",
+      "title": "Formation of nanoparticles during accelerated UV degradation of fleece polyester textiles",
+      "journal": "NanoImpact",
+      "volume": "35",
+      "issue": "",
+      "pages": "100520",
+      "authors": "Tong Yang, Bernd Nowack",
+      "year": "2024",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 8,
+      "doi": "10.1016/j.resconrec.2024.107659",
+      "title": "Differences in the release of microplastic fibers and fibrils from virgin and recycled polyester textiles",
+      "journal": "Resources, Conservation and Recycling",
+      "volume": "207",
+      "issue": "",
+      "pages": "107659",
+      "authors": "Manqi Gao, Tong Yang, Claudia Som, Bernd Nowack",
+      "year": "2024",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 9,
+      "doi": "10.1016/j.jhazmat.2023.132919",
+      "title": "Meta-analysis of the hazards of microplastics in freshwaters using species sensitivity distributions",
+      "journal": "Journal of Hazardous Materials",
+      "volume": "463",
+      "issue": "",
+      "pages": "132919",
+      "authors": "Xiaoying Cui, Tong Yang, Zhengyan Li, Bernd Nowack",
+      "year": "2024",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "river"
+      ]
+    },
+    {
+      "id": 12,
+      "doi": "10.1016/j.jhazmat.2023.132693",
+      "title": "Lake plastisphere as a new biotope in the Anthropocene: Potential pathogen colonization and distinct microbial functionality",
+      "journal": "Journal of Hazardous Materials",
+      "volume": "461",
+      "issue": "",
+      "pages": "132693",
+      "authors": "Chenye Xu, Chun Hu, Jiawei Lu, Tong Yang, Chensi Shen, Fang Li, Jie Wang",
+      "year": "2024",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "river"
+      ]
+    },
+    {
+      "id": 10,
+      "doi": "10.1016/j.scitotenv.2022.160758",
+      "title": "Formation of microplastic fibers and fibrils during abrasion of a representative set of 12 polyester textiles",
+      "journal": "Science of the Total Environment",
+      "volume": "862",
+      "issue": "",
+      "pages": "160758",
+      "authors": "Tong Yang, Manqi Gao, Bernd Nowack",
+      "year": "2023",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 11,
+      "doi": "10.1016/j.resconrec.2023.106880",
+      "title": "Probabilistic material flow analysis of eight commodity plastics in China: Comparison between 2017 and 2020",
+      "journal": "Resources, Conservation and Recycling",
+      "volume": "191",
+      "issue": "",
+      "pages": "106880",
+      "authors": "Liyuan Chen, Wenxin Liu, Tong Yang, Bernd Nowack",
+      "year": "2023",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "river"
+      ]
+    },
+    {
+      "id": 13,
+      "doi": "10.1021/acs.est.1c04826",
+      "title": "Characterization of Nanoplastics, Fibrils, and Microplastics Released during Washing and Abrasion of Polyester Textiles",
+      "journal": "Environmental Science & Technology",
+      "volume": "55",
+      "issue": "23",
+      "pages": "15873–15881",
+      "authors": "Tong Yang, Jialuo Luo, Bernd Nowack",
+      "year": "2021",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 14,
+      "doi": "10.1002/etc.4887",
+      "title": "A Meta-analysis of Ecotoxicological Hazard Data for Nanoplastics in Marine and Freshwater Systems",
+      "journal": "Environmental Toxicology and Chemistry",
+      "volume": "39",
+      "issue": "12",
+      "pages": "2588–2598",
+      "authors": "Tong Yang, Bernd Nowack",
+      "year": "2020",
+      "selected": true,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "river"
+      ]
+    },
+    {
+      "id": 15,
+      "doi": "10.1021/acs.est.9b07395",
+      "title": "Systematic Study of Microplastic Fiber Release from 12 Different Polyester Textiles during Washing",
+      "journal": "Environmental Science & Technology",
+      "volume": "54",
+      "issue": "8",
+      "pages": "4847–4855",
+      "authors": "Yaping Cai, Tong Yang, Denise M. Mitrano, Manfred Heuberger, Rudolf Hufenus, Bernd Nowack",
+      "year": "2020",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles"
+      ]
+    },
+    {
+      "id": 16,
+      "doi": "10.1002/etc.4323",
+      "title": "Toward an ecotoxicological risk assessment of microplastics: Comparison of available hazard and exposure data in freshwaters",
+      "journal": "Environmental Toxicology and Chemistry",
+      "volume": "38",
+      "issue": "2",
+      "pages": "436–447",
+      "authors": "Véronique Adam, Tong Yang, Bernd Nowack",
+      "year": "2019",
+      "selected": false,
+      "corresponding": false,
+      "topics": [
+        "particles",
+        "river"
+      ]
+    }
+  ],
+  "news": [],
+  "talks": [
+    {
+      "date": "Oct 2026",
+      "kind": "Lecture",
+      "place": "Harvard T.H. Chan School of Public Health · EH206",
+      "title": "How we decide something causes cancer: key characteristics, mechanisms, and the IARC classification",
+      "link": ""
+    },
+    {
+      "date": "Jul 2026",
+      "kind": "Invited talk",
+      "place": "AMI Agricultural Film and Plastics · Houston, TX",
+      "title": "Comparing the environmental impacts of biodegradable and conventional mulch films",
+      "link": ""
+    },
+    {
+      "date": "May 2025",
+      "kind": "Webinar",
+      "place": "The Microfibre Consortium",
+      "title": "Fiber fragmentation and release into the environment",
+      "link": "https://www.youtube.com/watch?v=MS-dTMXmiXc"
+    },
+    {
+      "date": "May 2024",
+      "kind": "Seminar",
+      "place": "North Carolina State University",
+      "title": "Micro- and nanoplastics released during washing, abrasion and UV degradation of polyester textiles",
+      "link": "https://www.bilibili.com/video/BV13T421q78k/"
+    },
+    {
+      "date": "Apr 2024",
+      "kind": "Seminar",
+      "place": "University of Regina · CHEERS",
+      "title": "Probabilistic hazard assessment of emerging contaminants: microplastics, nanoplastics and PFAS",
+      "link": "https://www.bilibili.com/video/BV1PC411H7d1/"
+    },
+    {
+      "date": "Feb 2024",
+      "kind": "Lecture",
+      "place": "University of Toronto · ENV452",
+      "title": "Microplastics from synthetic textiles: release and formation",
+      "link": ""
+    },
+    {
+      "date": "Nov 2023",
+      "kind": "Seminar",
+      "place": "Utrecht University · NWO Nanoplastics Symposium",
+      "title": "The origin and release of submicron particles during washing of 12 polyester textiles",
+      "link": ""
+    },
+    {
+      "date": "Oct 2023",
+      "kind": "Lecture",
+      "place": "Concordia University · CHEM498/650",
+      "title": "From exposure to impact: probabilistic environmental risk assessment of micro- and nanoplastics",
+      "link": ""
+    },
+    {
+      "date": "Sep 2023",
+      "kind": "Lecture",
+      "place": "Renmin University of China · Graduate course",
+      "title": "Advances in environmental science studies",
+      "link": ""
+    },
+    {
+      "date": "Jun 2023",
+      "kind": "Seminar",
+      "place": "Tsinghua University",
+      "title": "Turning visible to invisible: the limits of plastic degradation",
+      "link": ""
+    },
+    {
+      "date": "Jun 2023",
+      "kind": "Seminar",
+      "place": "Fudan University",
+      "title": "Probabilistic environmental risk assessment of micro- and nanoplastics",
+      "link": ""
+    }
+  ],
+  "conferences": [
+    {
+      "date": "Oct 2024",
+      "kind": "Oral",
+      "place": "SETAC North America · Fort Worth, TX",
+      "title": "Critical evaluation and meta-analysis of PFAS ecotoxicity data in freshwater species",
+      "link": ""
+    },
+    {
+      "date": "Oct 2024",
+      "kind": "Poster",
+      "place": "SETAC North America · Fort Worth, TX",
+      "title": "Origin and chemical composition of submicron particles released from polyester textiles",
+      "link": ""
+    },
+    {
+      "date": "Aug 2024",
+      "kind": "Oral",
+      "place": "ACS Fall · Denver, CO",
+      "title": "Reconciling the origins of nanoplastics with their characteristics",
+      "link": ""
+    },
+    {
+      "date": "Aug 2024",
+      "kind": "Oral",
+      "place": "ACS Fall · Denver, CO",
+      "title": "Origin and chemical composition of submicron particles released during washing",
+      "link": ""
+    },
+    {
+      "date": "May 2024",
+      "kind": "Oral",
+      "place": "The Fiber Society · Greensboro, NC",
+      "title": "Chemical composition of submicron particles released from polyester textiles",
+      "link": ""
+    },
+    {
+      "date": "Nov 2023",
+      "kind": "Conference",
+      "place": "SETAC North America · Louisville, KY",
+      "title": "Nanoplastics are only a small fraction of the submicron particles released during washing",
+      "link": ""
+    },
+    {
+      "date": "May 2021",
+      "kind": "Oral",
+      "place": "SETAC Europe · Copenhagen",
+      "title": "Nanoplastics released during washing and abrasion of polyester textiles",
+      "link": ""
+    },
+    {
+      "date": "Apr 2021",
+      "kind": "Oral",
+      "place": "NANOTOX · Virtual",
+      "title": "Meta-analysis of nanoplastic hazards in marine and freshwater systems",
+      "link": ""
+    },
+    {
+      "date": "Aug 2019",
+      "kind": "Poster",
+      "place": "National Conference on Environmental Chemistry · Tianjin",
+      "title": "The release of microplastic fibers during washing of polyester textiles",
+      "link": ""
+    }
+  ],
+  "positions": [
+    {
+      "date": "Apr 2025 – Present",
+      "role": "Postdoctoral Researcher",
+      "place": "Harvard T.H. Chan School of Public Health",
+      "info": "Department of Environmental Health · Peng Gao"
+    },
+    {
+      "date": "Feb 2023 – Mar 2025",
+      "role": "SNSF Postdoctoral Fellow",
+      "place": "McGill University",
+      "info": "Department of Civil Engineering · Jinxia Liu and Jim Nicell"
+    },
+    {
+      "date": "Dec 2022",
+      "role": "Doctor of Science in Environmental Science",
+      "place": "ETH Zürich & Empa",
+      "info": "Swiss Federal Laboratories for Materials Science and Technology · Bernd Nowack"
+    },
+    {
+      "date": "Apr 2019",
+      "role": "MSc in Environmental Science",
+      "place": "ETH Zürich",
+      "info": "Human Health, Nutrition and Environment"
+    },
+    {
+      "date": "Jun 2016",
+      "role": "BSc in Environmental Science",
+      "place": "Renmin University of China",
+      "info": "Beijing, China"
+    }
+  ],
+  "awards": [
+    {
+      "date": "2026",
+      "title": "Best Lightning Talk Award",
+      "info": "Harvard T.H. Chan School of Public Health PDA Poster Day"
+    },
+    {
+      "date": "2024",
+      "title": "Excellent Reviewer Award",
+      "info": "Eco-Environment & Health"
+    },
+    {
+      "date": "2024",
+      "title": "Travel Grant",
+      "info": "SETAC North America 45th Annual Meeting"
+    },
+    {
+      "date": "2023–25",
+      "title": "Postdoc.Mobility Fellowship",
+      "info": "Swiss National Science Foundation · CHF 112,000"
+    },
+    {
+      "date": "2023",
+      "title": "Chinese Government Award for Outstanding Self-financed Students Abroad",
+      "info": ""
+    },
+    {
+      "date": "2021",
+      "title": "Bursary Award",
+      "info": "NANOTOX 2021, Scotland"
+    },
+    {
+      "date": "2019",
+      "title": "Exceptional Papers of the Year",
+      "info": "Environmental Toxicology and Chemistry"
+    },
+    {
+      "date": "2019",
+      "title": "Excellent Poster Prize",
+      "info": "Chinese Chemical Society, Tianjin"
+    },
+    {
+      "date": "2015",
+      "title": "Summer School Scholarship",
+      "info": "University of Geneva"
+    },
+    {
+      "date": "2015",
+      "title": "Third-Class Study Scholarship",
+      "info": "Renmin University of China"
+    },
+    {
+      "date": "2012",
+      "title": "International Scholarship",
+      "info": "20th International AIDS Conference, Australia"
+    }
+  ],
+  "service": [
+    {
+      "date": "2026–28",
+      "title": "Topic Editor",
+      "info": "ACS ES&T Toxicology"
+    },
+    {
+      "date": "Since 2025",
+      "title": "Early Career Board Member",
+      "info": "Environment & Health"
+    },
+    {
+      "date": "Since 2023",
+      "title": "Early Career Board Member",
+      "info": "Eco-Environment & Health"
+    },
+    {
+      "date": "2024",
+      "title": "Guest Editor",
+      "info": "“Microplastics: From Pollution to Solution,” Eco-Environment & Health"
+    },
+    {
+      "date": "2025",
+      "title": "Workshop Chair and Speaker",
+      "info": "Probabilistic Environmental Risk Assessment of Emerging Contaminants, ACS regional meeting, Orlando"
+    },
+    {
+      "date": "2023",
+      "title": "Session Co-Chair",
+      "info": "Microplastics and Nanoplastics, PEOPLE conference, Montréal"
+    }
+  ],
+  "cv": "Tong-Yang-CV.pdf"
+}

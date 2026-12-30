@@ -5,9 +5,10 @@ Academic website for Tong Yang, Ph.D., at [yangtong876.github.io](https://yangto
 Open `index.html` in a browser. The HTML, CSS, scripts, images, public CV and fonts are self-contained. No build or backend is required.
 
 ## Updates
-- Edit `index.html` for biography, research, appointments and talks. Each research card has a paired detail template. Keep the topic key in sync with the publication filters.
-- Add publications inside `#papers`. Duplicate a paper, assign a unique ID, update the year, topic keys, authors, journal, DOI link, plain text and BibTeX in its template. Use `data-selected` to feature a paper. Keep filter years and the two total counts in sync.
-- Replace `Tong-Yang-CV.pdf` with a public copy when updating the CV.
+- Use the [site editor](https://yangtong876.github.io/admin/) to update content. Publishing requires the site owner's GitHub account and write access to this repository. Never commit an access token.
+- Drafts stay in the current browser until the owner publishes them. A publication writes the public data in `admin/content.json`, the generated homepage and any new files in one commit. Only upload material suitable for public release.
+- The templates in `admin/layout.js` and `admin/render.js` generate `index.html`. If you change the templates, regenerate the homepage in the same commit. The editor checks for conflicting edits before publishing.
+- To replace the downloadable CV, upload a new public PDF in the editor. Bibliography updates do not modify the PDF.
 - Preserve `.nojekyll` when deploying from the root of the Pages branch.
 
 ## Assets
