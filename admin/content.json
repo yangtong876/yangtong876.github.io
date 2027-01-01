@@ -7,7 +7,7 @@
     "school": "Harvard T.H. Chan School of Public Health",
     "department": "Department of Environmental Health",
     "location": "Boston, Massachusetts",
-    "bio": "I study how textiles and packaging release microplastics and nanoplastics, and assess the risks that these particles and PFAS pose to people and ecosystems.",
+    "bio": "I study how and when are microplastics and nanoplastics released from plastic products and assess the risks that these materials and other emerging contaminants including PFAS pose to people and ecosystems.",
     "email": "tongyang@hsph.harvard.edu",
     "scholar": "https://scholar.google.com/citations?user=ovMOKcIAAAAJ",
     "orcid": "https://orcid.org/0000-0002-1029-5557",
@@ -682,5 +682,5 @@
   ],
   "cv": "Tong-Yang-CV.pdf",
   "copyright": "2026",
-  "revision": "7f9c733a-5539-487a-b2f2-f3048baa0b68"
+  "revision": "5ec4dccf-b720-45de-8f3e-7a9b63c4bb36"
 }
